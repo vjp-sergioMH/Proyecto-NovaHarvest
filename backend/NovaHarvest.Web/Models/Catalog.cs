@@ -79,4 +79,12 @@ public static class Catalog
 
     public static Surplus? FindById(int id) => Products.FirstOrDefault(p => p.Id == id);
     public static int CountProducts() => Products.Count;
+    public static int CountByStatus(string status) =>
+    Products.Count(p => p.Status == status);
+    public static decimal TotalValue =>
+    Products.Sum(p => p.NewAvailableKg * p.SurplusPrice);
+    public static Surplus? MostUrgent => Catalog.Products
+    .Where(p => p.NewAvailableKg > 0)
+    .OrderBy(p => p.DaysToConsume)
+    .FirstOrDefault();
 }
