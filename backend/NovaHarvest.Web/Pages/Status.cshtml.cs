@@ -6,7 +6,7 @@ public class StatusModel : PageModel
 {
     public DateTime ServerDateTime { get; private set; }
     public int Visits { get; private set; }
-    public string ServerName { get; private set; }
+    public string? ServerName { get; private set; }
     public void OnGet()
     {
         ServerDateTime = DateTime.Now;

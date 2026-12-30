@@ -29,7 +29,7 @@ public class SurplusModel : PageModel
 
     public decimal SurplusValue { get; private set; }
 
-    public string Status { get; private set; }
+    public string? Status { get; private set; }
 
     public bool SoldOut { get; private set; }
 

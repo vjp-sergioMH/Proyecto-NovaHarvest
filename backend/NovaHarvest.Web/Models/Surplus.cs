@@ -3,12 +3,12 @@ namespace NovaHarvest.Web.Models;
 public class Surplus
 {
     public int Id { get; set; }
-    public string Category { get; set; }
-    public string Product { get; set; }
+    public required string Category { get; set; }
+    public required string Product { get; set; }
 
-    public string Producer { get; set; }
+    public required string Producer { get; set; }
 
-    public string Village { get; set; }
+    public required string Village { get; set; }
 
     public DateTime HarvestDate { get; set; }
 

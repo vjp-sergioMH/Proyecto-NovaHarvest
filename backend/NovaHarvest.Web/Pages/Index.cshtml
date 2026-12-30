@@ -14,6 +14,9 @@ particulares. Lo que falta es una herramienta que los conecte.</p>
 <h3>Resumen del catálogo:</h3>
 <p>@Model.ProductCount excedentes (@Model.AvailableCount disponibles, @Model.LastKgCount con los últimos kilos y @Model.SoldOutCount agotado)</p>
 <p>Valor del catálogo: @Model.CatalogValue.ToString("C")</p>
-<p>@Model.MostUrgent.Product de @Model.MostUrgent.Village, dias para consumir: @Model.MostUrgent.DaysToConsume</p>
+@if (@Model.MostUrgent is not null)
+{
+    <p>@Model.MostUrgent.Product de @Model.MostUrgent.Village, dias para consumir: @Model.MostUrgent.DaysToConsume</p>
+}
 
 <p>Hoy es @DateTime.Now.ToString("D")</p>
