@@ -1,0 +1,57 @@
+@page
+@model CatalogModel
+@{
+    ViewData["Title"] = "Catálogo";
+}
+
+@functions {
+    public string FormatDays(int days)
+    {
+        return days == 1 ? "1 día" : $"{days} días";
+    }
+}
+
+@if (Model.Products.Count == 0)
+{
+    <p>No hay productos en el catálogo.</p>
+}
+else
+{
+    <table>
+        <tr>
+            <th>Id</th>
+            <th>Producto</th>
+            <th>Categoría</th>
+            <th>Pueblo</th>
+            <th>Kg disponibles</th>
+            <th>Precio por Kg</th>
+            <th>Días para consumir</th>
+            <th>Estado</th>
+        </tr>
+
+        @foreach (Surplus product in Model.Products)
+        {
+            <tr class="@(product.Urgent ? "urgent" : null)">
+                <td>@product.Id</td>
+                <td>@product.Product</td>
+                <td>@product.Category</td>
+                <td>@product.Village</td>
+                <td>@product.NewAvailableKg</td>
+                <td>@product.SurplusPrice.ToString("C")</td>
+                <td>@FormatDays(product.DaysToConsume)</td>
+                <td>@product.Status</td>
+            </tr>
+        }
+    </table>
+
+    <p>El valor es de @Model.TotalValue.ToString("C")</p>
+
+    <h3>Kilos restantes:</h3>
+
+    <ul>
+        @foreach (var (category, kg) in Model.KgByCategory)
+        {
+            <li>@category: @kg kg</li>
+        }
+    </ul>
+}

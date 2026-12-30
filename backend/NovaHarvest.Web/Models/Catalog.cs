@@ -1,0 +1,82 @@
+namespace NovaHarvest.Web.Models;
+
+public static class Catalog
+{
+    public static readonly string[] Categories = ["Fruta", "Frutos secos", "Hortalizas"];
+    public static List<Surplus> Products { get; } =
+    [
+        new Surplus{
+            Id = 1,
+            Product = "Cereza Picota",
+            Category = "Fruta",
+            Producer = "Huerta Los Castaños",
+            Village = "Cabezuela del Valle",
+            HarvestDate = DateTime.Today.AddDays(-2),
+            AvailableKg = 343,
+            ReservedKg = 120,
+            PricePerKg = 3.20m,
+            Note = "<b>Recoger antes de las 14:00</b>"
+        },
+        new Surplus{
+            Id = 2,
+            Product = "Castaña",
+            Category = "Frutos secos",
+            Producer = "Finca El Robledo",
+            Village = "Piornal",
+            HarvestDate = DateTime.Today.AddDays(-6),
+            AvailableKg = 180,
+            ReservedKg = 150,
+            PricePerKg = 2.80m,
+            Note = "Sin nota"
+        },
+        new Surplus{
+            Id = 3,
+            Product = "Higo",
+            Category = "Fruta",
+            Producer = "Casa Tomasa",
+            Village = "Navaconcejo",
+            HarvestDate = DateTime.Today.AddDays(-1),
+            AvailableKg = 60,
+            ReservedKg = 60,
+            PricePerKg = 4.50m,
+            Note = "Muy maduros: ideales para mermelada"
+        },
+        new Surplus{
+            Id = 4,
+            Product = "Ciruela Claudia",
+            Category = "Fruta",
+            Producer = "Huerta Los Castaños",
+            Village = "Cabezuela del Valle",
+            HarvestDate = DateTime.Today.AddDays(-5),
+            AvailableKg = 95,
+            ReservedKg = 20,
+            PricePerKg = 1.90m,
+            Note = "Sin nota"
+        },
+        new Surplus{
+            Id = 5,
+            Product = "Pimiento",
+            Category = "Hortalizas",
+            Producer = "Hermanos Sánchez",
+            Village = "Jerte",
+            HarvestDate = DateTime.Today.AddDays(-3),
+            AvailableKg = 120,
+            ReservedKg = 0,
+            PricePerKg = 1.40m,
+            Note = "Calibre pequeño"
+        },
+        new Surplus{
+            Id = 6,
+            Product = "Nuez",
+            Category = "Frutos secos",
+            Producer = "Finca El Robledo",
+            Village = "Tornavacas",
+            HarvestDate = DateTime.Today,
+            AvailableKg = 45,
+            ReservedKg = 5,
+            PricePerKg = 6.00m,
+            Note = "Sin nota"
+        },
+
+    ];
+}
