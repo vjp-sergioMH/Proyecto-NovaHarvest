@@ -26,8 +26,7 @@ public static class Catalog
             HarvestDate = DateTime.Today.AddDays(-6),
             AvailableKg = 180,
             ReservedKg = 150,
-            PricePerKg = 2.80m,
-            Note = "Sin nota"
+            PricePerKg = 2.80m
         },
         new Surplus{
             Id = 3,
@@ -50,8 +49,7 @@ public static class Catalog
             HarvestDate = DateTime.Today.AddDays(-5),
             AvailableKg = 95,
             ReservedKg = 20,
-            PricePerKg = 1.90m,
-            Note = "Sin nota"
+            PricePerKg = 1.90m
         },
         new Surplus{
             Id = 5,
@@ -74,9 +72,11 @@ public static class Catalog
             HarvestDate = DateTime.Today,
             AvailableKg = 45,
             ReservedKg = 5,
-            PricePerKg = 6.00m,
-            Note = "Sin nota"
+            PricePerKg = 6.00m
         },
 
     ];
+
+    public static Surplus? FindById(int id) => Products.FirstOrDefault(p => p.Id == id);
+    public static int CountProducts() => Products.Count;
 }

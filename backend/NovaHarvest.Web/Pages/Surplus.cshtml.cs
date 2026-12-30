@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using NovaHarvest.Web.Models;
 namespace NovaHarvest.Web.Pages;
@@ -12,18 +13,7 @@ public class SurplusModel : PageModel
 
     private const int LowStockKg = 50;
 
-    public Surplus Surplus { get; } = new Surplus()
-    {
-        Product = "Cereza Picota",
-        Producer = "Huerta Los Castaños",
-        Village = "Cabezuela del Valle",
-        HarvestDate = DateTime.Today.AddDays(-2),
-        AvailableKg = 343,
-        ReservedKg = 120,
-        PricePerKg = 3.20m,
-        Note = "<b>Recoger antes de las 14:00</b>",
-
-    };
+    public Surplus Surplus { get; private set; } = null!;
 
     public int DaysToConsume { get; private set; }
 
@@ -43,8 +33,17 @@ public class SurplusModel : PageModel
 
     public bool SoldOut { get; private set; }
 
-    public void OnGet()
+    public IActionResult OnGet(int id)
     {
+        Surplus? product = Catalog.FindById(id);
+
+        if (product is null)
+        {
+            return NotFound();
+        }
+        
+        Surplus = product;
+
         NewAvailableKg = Surplus.AvailableKg - Surplus.ReservedKg;
 
         ConsumeDate = Surplus.HarvestDate.AddDays(ShelfLifeDays);
@@ -73,10 +72,7 @@ public class SurplusModel : PageModel
             Status = "Disponible";
         }
 
-        if (Surplus.Note == null)
-        {
-            Surplus.Note = "Sin observaciones";
-        }
+        return Page();
 
     }
 }

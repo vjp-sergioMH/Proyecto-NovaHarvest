@@ -1,7 +1,7 @@
-@page
+@page "{id:int}"
 @model SurplusModel
 @{
-    ViewData["Title"] = "Excedente destacado";
+    ViewData["Title"] = @Model.Surplus.Product;
 }
 <h1>Excedente destacado</h1>
 
@@ -28,6 +28,14 @@
 
     <p>Estado: @Model.Status</p>
 
-    <p>Nota del productor: @Html.Raw(Model.Surplus.Note)</p>
+    @if (Model.Surplus.Note != null)
+    {
+        <p>Nota del productor: @Model.Surplus.Note</p>
+    }
 
-    <button type="button" disabled="@(Model.SoldOut ? "disabled" : null)">Reservar</button>
+    @if (!Model.SoldOut)
+    {
+        <button type="button">Reservar</button>
+    }
+
+    
