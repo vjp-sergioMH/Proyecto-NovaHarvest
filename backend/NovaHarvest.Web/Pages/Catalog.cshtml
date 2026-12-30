@@ -17,6 +17,38 @@
 }
 else
 {
+    <form>
+        <input name="search" value="@Model.Search" placeholder="Buscar producto">
+
+        <select name="category">
+            <option value="">Todas las categorías</option>
+            @foreach (var category in Catalog.Categories)
+            {
+                <option value="@category" selected="@(category == Model.Category)">
+                    @category
+                </option>
+            }
+        </select>
+
+        <select name="village">
+            <option value="">Todos los pueblos</option>
+            @foreach (var village in Catalog.Villages)
+            {
+                <option value="@village" selected="@(village == Model.Village)">
+                    @village
+                </option>
+            }
+        </select>
+
+        <label>
+            <input type="checkbox" name="hideSoldOut" value="true" checked="@Model.HideSoldOut">
+            Ocultar agotados
+        </label>
+
+        <button type="submit">Buscar</button>
+
+    </form>
+
     <table>
         <tr>
             <th>Posición</th>
@@ -32,7 +64,7 @@ else
         @for (int i = 0; i < Model.Products.Count; i++)
         {
             Surplus product = Model.Products[i];
-            
+
             <tr class="@(product.Urgent ? "urgent" : null)">
                 <td>@(i + 1)</td>
                 <td><a href="/surplus/@product.Id">@product.Product</a></td>

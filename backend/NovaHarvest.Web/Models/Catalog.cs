@@ -3,6 +3,7 @@ namespace NovaHarvest.Web.Models;
 public static class Catalog
 {
     public static readonly string[] Categories = ["Fruta", "Frutos secos", "Hortalizas"];
+    public static readonly string[] Villages = ["Cabezuela del Valle", "Jerte", "Navaconcejo", "Piornal", "Tornavacas", "Valdastillas"];
     public static List<Surplus> Products { get; } =
     [
         new Surplus{
@@ -81,10 +82,18 @@ public static class Catalog
     public static int CountProducts() => Products.Count;
     public static int CountByStatus(string status) =>
     Products.Count(p => p.Status == status);
-    public static decimal TotalValue =>
+    public static decimal TotalValue() =>
     Products.Sum(p => p.NewAvailableKg * p.SurplusPrice);
-    public static Surplus? MostUrgent => Catalog.Products
+    public static Surplus? MostUrgent() => Products
     .Where(p => p.NewAvailableKg > 0)
     .OrderBy(p => p.DaysToConsume)
     .FirstOrDefault();
+    public static List<Surplus> Search(string? text, string? category, string? village, bool hideSoldOut) =>
+        Products
+        .Where(p => string.IsNullOrWhiteSpace(text)
+        || p.Product.Contains(text, StringComparison.CurrentCultureIgnoreCase))
+        .Where(p => string.IsNullOrEmpty(category) || p.Category == category)
+        .Where(p => string.IsNullOrEmpty(village) || p.Village == village)
+        .Where(p => !hideSoldOut || p.Status != "Agotado")
+        .ToList();
 }

@@ -18,9 +18,9 @@ public class IndexModel : PageModel
         LastKgCount = Catalog.CountByStatus("¡Últimos kilos!");
         SoldOutCount = Catalog.CountByStatus("Agotado");
 
-        CatalogValue = Catalog.TotalValue;
+        CatalogValue = Catalog.TotalValue();
 
-        MostUrgent = Catalog.MostUrgent;
+        MostUrgent = Catalog.MostUrgent();
     }
 
 }
