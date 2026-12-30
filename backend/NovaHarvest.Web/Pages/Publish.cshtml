@@ -1,0 +1,35 @@
+@page
+@model PublishModel
+@{
+    ViewData["Title"] = "Publicar";
+}
+<h1>Nuevo producto</h1>
+<form method="post">
+    <p><label asp-for="Product"></label><input asp-for="Product"><span asp-validation-for="Product"></span></p>
+    <p><label asp-for="Category"></label>
+        <select asp-for="Category">
+            @foreach (var category in Catalog.Categories)
+            {
+                <option>@category</option>
+            }
+        </select>
+        <span asp-validation-for="Category"></span>
+    </p>
+    <p><label asp-for="Producer"></label><input asp-for="Producer"><span asp-validation-for="Producer"></span></p>
+    <p><label asp-for="Village"></label>
+        <select asp-for="Village">
+            @foreach (var village in Catalog.Villages)
+            {
+                <option>@village</option>
+            }
+        </select>
+        <span asp-validation-for="Village"></span>
+    </p>
+    <p><label asp-for="HarvestDate"></label><input asp-for="HarvestDate" type="date"><span
+        asp-validation-for="HarvestDate"></span></p>
+        <p><label asp-for="Kg"></label><input asp-for="Kg" type="number"><span asp-validation-for="Kg"></span></p>
+        <p><label asp-for="PricePerKg"></label><input asp-for="PricePerKg" type="number" step="0.01"><span
+            asp-validation-for="PricePerKg"></span></p>
+            <p><label asp-for="Note"></label><input asp-for="Note"><span asp-validation-for="Note"></span></p>
+            <button>Guardar</button>
+        </form>

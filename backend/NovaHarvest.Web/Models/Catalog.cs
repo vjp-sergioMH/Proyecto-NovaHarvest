@@ -96,4 +96,28 @@ public static class Catalog
         .Where(p => string.IsNullOrEmpty(village) || p.Village == village)
         .Where(p => !hideSoldOut || p.Status != "Agotado")
         .ToList();
+
+    public static Surplus Add(string product, string category, string producer, string village, DateTime harvestDate, int kg, decimal pricePerKg, string note)
+    {
+        int id = Products.Count == 0 ? 1 : Products.Max(p => p.Id) + 1;
+        Surplus surplus = new Surplus
+        {
+            Id = id,
+            Product = product,
+            Category = category,
+            Producer = producer,
+            Village = village,
+            HarvestDate = harvestDate,
+            AvailableKg = kg,
+            ReservedKg = 0,
+            PricePerKg = pricePerKg,
+            Note = note
+        };
+
+        Products.Add(surplus);
+        return surplus;
+    }
+
+    public static bool NameExists(string name) =>
+        Products.Any(p => p.Product.Equals(name, StringComparison.CurrentCultureIgnoreCase));
 }

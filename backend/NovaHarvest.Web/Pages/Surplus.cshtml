@@ -28,7 +28,7 @@
 
     <p>Estado: @Model.Status</p>
 
-    @if (Model.Surplus.Note != null)
+    @if (!string.IsNullOrWhiteSpace(Model.Surplus.Note))
     {
         <p>Nota del productor: @Model.Surplus.Note</p>
     }
